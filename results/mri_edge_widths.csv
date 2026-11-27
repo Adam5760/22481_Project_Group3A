@@ -1,0 +1,29 @@
+Object,Series,Direction,Side,Step (object/filling - 1),Edge width 10-90 % (mm),Voxel size (mm),Note
+Object 1,T1w,axis 2 (in-plane),-,-0.9121441013892193,0.9833971639507171,0.2734,
+Object 1,T1w,axis 0 (slices),-,-0.9182621890792398,1.3523859397971831,0.600000381400001,
+Object 1,T2w,axis 2 (in-plane),-,-0.9238219329178773,1.371140431748107,0.5469,
+Object 1,T2w,axis 0 (slices),-,-0.9347998447109095,1.955455589119591,0.600000381400001,
+Object 2,T1w,axis 2 (in-plane),-,0.5497912033409421,3.6010954525538112,0.2734,
+Object 2,T1w,axis 0 (slices),-,0.35317251863422333,1.0083792030529448,0.600000381400001,
+Object 2,T2w,axis 2 (in-plane),-,1.7677033245302864,1.7555712472724325,0.5469,
+Object 2,T2w,axis 0 (slices),-,1.436844312014792,1.4635609669995366,0.600000381400001,
+Object 3,T1w,axis 2 (in-plane),-,-0.019171905169176398,,0.2734,too little contrast
+Object 3,T1w,axis 0 (slices),-,0.16647400844465987,,0.600000381400001,too little contrast
+Object 3,T2w,axis 2 (in-plane),-,2.5922481260999493,,0.5469,object level not reached on the line
+Object 3,T2w,axis 0 (slices),-,2.841659436118529,1.7731645700908965,0.600000381400001,
+Object 4,T1w,axis 2 (in-plane),+,0.08444627999252954,,0.2734,too little contrast
+Object 4,T1w,axis 0 (slices),-,0.13079409512649326,,0.600000381400001,too little contrast
+Object 4,T2w,axis 2 (in-plane),+,0.8227003070097888,,0.5469,object level not reached on the line
+Object 4,T2w,axis 0 (slices),-,0.7740422243825889,1.0668207390988123,0.600000381400001,
+Object 5,T1w,axis 2 (in-plane),-,0.0890441246123181,,0.2734,too little contrast
+Object 5,T1w,axis 0 (slices),-,0.03793241285374322,,0.600000381400001,too little contrast
+Object 5,T2w,axis 2 (in-plane),-,3.2057323391910573,1.444236684100987,0.5469,
+Object 5,T2w,axis 0 (slices),-,3.210118063683764,1.7079595379634571,0.600000381400001,
+Object 6,T1w,axis 2 (in-plane),-,-0.0021936886040836217,,0.2734,too little contrast
+Object 6,T1w,axis 0 (slices),-,-0.05738553001895903,,0.600000381400001,too little contrast
+Object 6,T2w,axis 2 (in-plane),-,3.2134887288020813,1.37852177376111,0.5469,
+Object 6,T2w,axis 0 (slices),-,3.0847483933812123,1.7110678782574222,0.600000381400001,
+Object 7,T1w,axis 2 (in-plane),-,0.0759532145714083,,0.2734,too little contrast
+Object 7,T1w,axis 0 (slices),-,-0.008922003206639495,,0.600000381400001,too little contrast
+Object 7,T2w,axis 2 (in-plane),-,3.1140801049522038,1.3800021567144745,0.5469,
+Object 7,T2w,axis 0 (slices),+,2.996731084181132,1.6572509238386988,0.600000381400001,

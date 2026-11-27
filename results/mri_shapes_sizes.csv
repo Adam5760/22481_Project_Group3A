@@ -1,0 +1,8 @@
+Object,Series,Size axis 0 (mm),Size axis 1 (mm),Size axis 2 (mm),Volume (mm^3),Ellipsoid (mm^3),Touches scan edge,Touches zero region,Widen search
+Object 1,T1w,43.2,48.7,19.1,10763,21067,False,False,False
+Object 2,T1w,19.2,36.1,17.2,4237,6249,False,False,False
+Object 3,T2w,17.4,23.5,6.0,1254,1289,False,False,True
+Object 4,T2w,25.2,31.7,8.8,1873,3662,False,False,True
+Object 5,T2w,13.2,13.1,10.9,1044,992,False,True,False
+Object 6,T2w,13.8,13.1,11.5,1214,1089,False,True,False
+Object 7,T2w,13.2,13.7,13.1,1235,1240,True,True,False
