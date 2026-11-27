@@ -490,7 +490,7 @@ def save_figure(fig: plt.Figure, name: str, dpi: int = 300):
     >>> save_figure(fig, "ct_histogram")
     Saved figure: images/ct_histogram.png
     """
-    IMAGES.mkdir(parents=True, exist_ok=True)               # Create images/ if it doesn't exist
-    path = IMAGES / f"{name}.png"                           # Full path to the PNG file
+    path = IMAGES / f"{name}.png"                           # Full path to the PNG file (name may include folders)
+    path.parent.mkdir(parents=True, exist_ok=True)          # Create images/ and any subfolders if they don't exist
     fig.savefig(path, dpi=dpi, bbox_inches="tight")         # Tight borders, no extra white space
     print(f"Saved figure: {path.relative_to(PROJECT)}")
