@@ -1,5 +1,5 @@
 {
-  "dataset": "..\\data\\raw\\CT\\Helical",
+  "dataset": "../data/raw/CT/Helical",
   "spacing_mm (dz, dy, dx)": [
     0.625,
     0.5859,
@@ -35,21 +35,18 @@
       31
     ]
   ],
-  "MEASURE_LINES": {
-    "Air layer under lid": {
-      "p0": [
-        150,
-        2,
-        60
-      ],
-      "p1": [
-        150,
-        25,
-        60
-      ],
-      "kind": "air"
-    }
-  },
+  "AIR_LINE (p0, p1)": [
+    [
+      150,
+      2,
+      60
+    ],
+    [
+      150,
+      25,
+      60
+    ]
+  ],
   "PROFILE (P0, P1)": [
     [
       67,
@@ -171,13 +168,5 @@
     34,
     40
   ],
-  "HALF_LEN": 8,
-  "PLATEAU_RADII_MM": [
-    2.0,
-    2.5,
-    3.0,
-    3.5,
-    4.0,
-    4.5
-  ]
+  "HALF_LEN": 8
 }

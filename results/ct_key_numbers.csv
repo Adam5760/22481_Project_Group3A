@@ -24,14 +24,12 @@ Air layer under lid (mm),5.4
 "Bubble - Centre (z, y, x) mm","(67.5, 19.9, 23.4)"
 Bubble - Mean diameter (mm),2.2
 "Bubble - Volume, sphere from diameter (mm^3)",5.6
-"Bubble - Volume, voxels below half-way (mm^3)",9.7
 "Bubble - Volume, air fraction (mm^3)",13.8
 Bubble - Equivalent diameter from volume (mm),3.0
 Bubble - Min HU,-958
 Bubble - HU at centre,-958
 Bubble - Distance to tooth surface (mm),4.7
 Bubble - Local filling level (HU),16.0
-Bubble - Air-fraction plateau (mm^3),13.9
 Bubble diameter z (mm),2.1
 Bubble diameter y (mm),2.1
 Bubble diameter x (mm),2.4
