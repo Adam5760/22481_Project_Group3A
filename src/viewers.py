@@ -11,6 +11,7 @@ import uuid
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 import matplotlib.pyplot as plt
 import pydicom
 from IPython.display import HTML, display
