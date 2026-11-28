@@ -372,3 +372,75 @@ def roi_stability(vol: np.ndarray, center: tuple, half_size: tuple, shift: int =
         means.append(roi_stats(vol, center, resized)["mean"])
 
     return float(min(means)), float(max(means))
+# ---------------------------------------------------------------------------
+# Shape and material
+# ---------------------------------------------------------------------------
+def principal_extents(mask: np.ndarray, spacing: tuple):
+    """
+    Extent of a 3D mask along its own three principal axes (longest first), in mm.
+
+    For a tilted object, the extents along the image axes overestimate its size. Here
+    the voxel positions are rotated onto the object's principal axes (from a singular
+    value decomposition), and the extent is measured along each of them. One voxel is
+    added along each axis, so a single voxel has the size of one voxel.
+
+    Parameters
+    ----------
+    mask : np.ndarray
+        3D binary mask of the object.
+    spacing : tuple
+        Voxel spacing in mm (axis 0, axis 1, axis 2).
+
+    Returns
+    -------
+    extents : np.ndarray
+        Extent along the long, middle and short axis (mm).
+    axes : np.ndarray
+        The principal axes as rows (unit vectors in (z, y, x)), longest first.
+
+    Example
+    -------
+    >>> extents, axes = principal_extents(tooth, ct_spacing)
+    >>> extents.round(1)
+    array([53.9, 35. , 20.1])
+    """
+    sp  = np.asarray(spacing)
+    pts = np.argwhere(mask) * sp                            # Voxel centres in mm (z, y, x)
+    pts = pts - pts.mean(axis=0)                            # Centred on the object
+    _, _, axes = np.linalg.svd(pts, full_matrices=False)    # Rows = principal axes, longest first
+    proj = pts @ axes.T                                     # Positions along each principal axis
+    extents = proj.max(axis=0) - proj.min(axis=0) + np.abs(axes) @ sp   # + one voxel along each axis
+    return extents, axes
+
+
+def hu_stats(values: np.ndarray, clip_hu: float) -> dict:
+    """
+    Summary of CT values in a region, including the share of clipped voxels.
+
+    Voxels at the scanner's maximum value (clip_hu) are clipped, so their true HU is
+    higher. A large clipped share makes the mean a lower limit; the median is less affected.
+
+    Parameters
+    ----------
+    values : np.ndarray
+        HU values in the region, e.g. ct_a3[core].
+    clip_hu : float
+        Scanner maximum (HU), where values are clipped.
+
+    Returns
+    -------
+    dict
+        Voxels, Mean HU, Median HU, Std HU and Clipped (%).
+
+    Example
+    -------
+    >>> hu_stats(ct_a3[core], clip_hu=3071)
+    {'Voxels': 21003, 'Mean HU': 2003.0, 'Median HU': 2183.0, 'Std HU': 512.0, 'Clipped (%)': 4.0}
+    """
+    if values.size == 0:
+        return {"Voxels": 0}
+    return {"Voxels":      int(values.size),
+            "Mean HU":     round(float(values.mean()), 0),
+            "Median HU":   round(float(np.median(values)), 0),
+            "Std HU":      round(float(values.std(ddof=1)), 0),
+            "Clipped (%)": round(100 * float((values >= clip_hu).mean()), 1)}

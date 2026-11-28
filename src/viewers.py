@@ -214,6 +214,52 @@ def first_header(folder: str | Path) -> pydicom.dataset.Dataset:
         raise FileNotFoundError(f"No .dcm files found in {folder}")
     return pydicom.dcmread(files[0], stop_before_pixels=True)   # Header only, no pixel data
 
+def show_three_views(vol: np.ndarray, spacing: tuple, center: tuple, names: tuple,
+                     masks: list = (), vmin: float | None = None, vmax: float | None = None):
+    """
+    Three orthogonal slices through a point, with mask outlines drawn on top (axes in mm).
+
+    Used to check a segmentation: the outline should follow the visible edge in all
+    three planes. View 0 is shown as stored; views 1 and 2 have axis 0 pointing upwards.
+
+    Parameters
+    ----------
+    vol : np.ndarray
+        3D volume (axis 0, axis 1, axis 2).
+    spacing : tuple
+        Voxel spacing in mm (axis 0, axis 1, axis 2).
+    center : tuple of int
+        Point (z, y, x) in voxels that the three slices go through.
+    names : tuple of str
+        Plane names of the three views, e.g. from plane_names(ds).
+    masks : list of (mask, colour)
+        3D binary masks to outline, e.g. [(tooth, "r"), (cavity, "cyan")].
+    vmin, vmax : float
+        Display limits.
+
+    Returns
+    -------
+    matplotlib Figure
+        The figure, so it can be saved with save_figure.
+
+    Example
+    -------
+    >>> fig = show_three_views(ct_a3, ct_spacing, (60, 49, 65), ct_names, masks=[(obj, "r")], vmin=-450, vmax=1050)
+    """
+    cz, cy, cx = center
+    dz, dy, dx = spacing
+    views = [(lambda a: a[cz],       (dy, dx), "upper", f"{names[0]} (slice {cz})"),
+             (lambda a: a[:, cy, :], (dz, dx), "lower", f"{names[1]} (row {cy})"),
+             (lambda a: a[:, :, cx], (dz, dy), "lower", f"{names[2]} (column {cx})")]
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5), constrained_layout=True)
+    for ax, (cut, sp, origin, title) in zip(axes, views):
+        show_image(cut(vol), spacing=sp, vmin=vmin, vmax=vmax, ax=ax, origin=origin, title=title)
+        for mask, colour in masks:
+            contour_mm(ax, cut(mask), sp, colors=colour, linewidths=0.8)
+    return fig
+
+
 # ---------------------------------------------------------------------------
 # Interactive 3-plane viewer (runs in the browser, so it also works in HTML exports)
 # ---------------------------------------------------------------------------
@@ -254,6 +300,11 @@ _HTML_TEMPLATE = """
   const [Z, Y, X] = cfg.shape;                      // Shape after downsampling
   const [dz, dy, dx] = cfg.spacing;                 // Spacing after downsampling (mm)
   const step = cfg.step;                            // Downsampling factor
+  const off = cfg.offset;                           // Voxels cut away before each axis (empty background)
+  const full = [dz / step, dy / step, dx / step];   // Spacing of the full volume (mm)
+  // Slice number in the full volume for downsampled index p along axis a (centre of the block)
+  const fullIndex = (a, p) => off[a] + p * step + Math.floor(step / 2);
+  const offMm = [0, 1, 2].map(a => off[a] * full[a]);   // Where the shown part starts (mm)
   const toValue = q => cfg.lo + q / 65535 * (cfg.hi - cfg.lo);
   const toQ = v => (v - cfg.lo) / (cfg.hi - cfg.lo) * 65535;
 
@@ -283,15 +334,19 @@ _HTML_TEMPLATE = """
     {R: Z, C: X, sr: dz, sc: dx, h: 2, v: 0, top: false},   // View 1: vol[:, j, :], axis 0 points up
     {R: Z, C: Y, sr: dz, sc: dy, h: 1, v: 0, top: false},   // View 2: vol[:, :, k], axis 0 points up
   ];
-  const scale = cfg.height_px / Math.max(Y * dy, Z * dz);   // Screen pixels per mm (same in all views)
+  // Screen pixels per mm (same in all views): the tallest view gets height_px, but all three
+  // views side by side must also fit in the width of the notebook output
+  const M = {left: 42, right: 8, top: 6, bottom: 34};       // Margins for the axes
+  const widthMm = X * dx + X * dx + Y * dy;                 // Total width of the three views (mm)
+  const avail = (root.parentElement && root.parentElement.clientWidth) || 1100;
+  const scale = Math.min(cfg.height_px / Math.max(Y * dy, Z * dz),
+                         (avail - 3 * (M.left + M.right) - 40) / widthMm);
 
   // --- Layout: if view 0 is lower than views 1 and 2, show all three views in one row ---
   if (Y * dy < Z * dz) {
     const row12 = root.querySelector(".row12");
     row12.insertBefore(root.querySelector(".view0"), row12.firstChild);
   }
-  const M = {left: 42, right: 8, top: 6, bottom: 34};       // Margins for the axes
-
   views.forEach((vw, i) => {
     vw.W = vw.C * vw.sc * scale;                            // Image size on screen (px)
     vw.H = vw.R * vw.sr * scale;
@@ -339,15 +394,16 @@ _HTML_TEMPLATE = """
     ctx.strokeRect(M.left, M.top, vw.W, vw.H);
     const wMm = vw.C * vw.sc, hMm = vw.R * vw.sr;            // Size of the view in mm
     const sx = tickStep(wMm), sy = tickStep(hMm);
+    const oh = offMm[vw.h], ov = offMm[vw.v];               // Start of each axis in the full volume (mm)
     ctx.textAlign = "center"; ctx.textBaseline = "top";
-    for (let t = 0; t <= wMm + 1e-6; t += sx) {             // Horizontal axis: 0 at the left
-      const px = M.left + t * scale;
+    for (let t = Math.ceil(oh / sx) * sx; t <= oh + wMm + 1e-6; t += sx) {   // Horizontal axis
+      const px = M.left + (t - oh) * scale;
       ctx.fillRect(px, M.top + vw.H, 1, 4);
       ctx.fillText(t.toFixed(0), px, M.top + vw.H + 5);
     }
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
-    for (let t = 0; t <= hMm + 1e-6; t += sy) {             // Vertical axis: 0 at the top (view 0) or bottom
-      const py = vw.top ? M.top + t * scale : M.top + vw.H - t * scale;
+    for (let t = Math.ceil(ov / sy) * sy; t <= ov + hMm + 1e-6; t += sy) {   // Vertical axis: top (view 0) or bottom
+      const py = vw.top ? M.top + (t - ov) * scale : M.top + vw.H - (t - ov) * scale;
       ctx.fillRect(M.left - 4, py, 4, 1);
       ctx.fillText(t.toFixed(0), M.left - 6, py);
     }
@@ -374,14 +430,16 @@ _HTML_TEMPLATE = """
     // Position of each slider: slice number in the ORIGINAL volume, and mm
     const pos = [[z, dz], [y, dy], [x, dx]];
     pos.forEach(([p, s], i) => {
-      const index = p * step;                              // Undo the downsampling
-      const mm = (p * s).toFixed(1);
+      const index = fullIndex(i, p);                       // Slice number in the full volume
+      const mm = (index * full[i]).toFixed(1);
       labels[i].textContent = `${cfg.names[i]}: slice ${index}/${cfg.orig_shape[i] - 1}, ${mm} mm`;
       vals[i].textContent = `slice ${index}, ${mm} mm`;
     });
     info.innerHTML = `<b>${cfg.title}</b> | value at crosshair: ` +
                      `${toValue(vol[(z * Y + y) * X + x]).toFixed(0)} ${cfg.unit}` +
-                     (step > 1 ? ` | downsampled by ${step} (slice numbers refer to the full volume)` : "");
+                     (step > 1 ? ` | averaged over ${step}x${step}x${step} voxels` : "") +
+                     (off.some(o => o > 0) ? ` | empty background cut away` : "") +
+                     (step > 1 || off.some(o => o > 0) ? ` (slice numbers and mm refer to the full volume)` : "");
   }
 
   // --- Hover readout: position (slice number and mm) and value under the mouse ---
@@ -402,8 +460,7 @@ _HTML_TEMPLATE = """
       if (i === 2) { z = Z - 1 - r; y = c; }
 
       const idx = {0: z, 1: y, 2: x};
-      const sp  = {0: dz, 1: dy, 2: dx};
-      const fmt = a => `axis ${a}: ${(idx[a] * sp[a]).toFixed(1)} mm (slice ${idx[a] * step})`;
+      const fmt = a => `axis ${a}: ${(fullIndex(a, idx[a]) * full[a]).toFixed(1)} mm (slice ${fullIndex(a, idx[a])})`;
       const value = toValue(vol[(z * Y + y) * X + x]).toFixed(0);
       hover.textContent = `${fmt(vw.h)}   ${fmt(vw.v)}   value: ${value} ${cfg.unit}`;
     });
@@ -434,8 +491,14 @@ def viewer(vol: np.ndarray, spacing: tuple, names: tuple = ("Axial", "Coronal", 
     e.g. vol[54] or vol[:, 108, :].
 
     The volume is embedded in the notebook output, so large volumes make the notebook file
-    large. Volumes with more than max_voxels voxels are downsampled (every 2nd, 3rd, ... voxel),
-    the spacing is adjusted, and the title says so.
+    large. Volumes with more than max_voxels voxels are reduced in two steps, and the title
+    says so:
+      1. The empty background around the scan (air in CT) is cut away.
+      2. If still too large, each step x step x step block of voxels is averaged.
+    The slice numbers, mm positions and axes still refer to the full volume. With averaging,
+    the value readout is the block mean, so use the full volume for measurements.
+
+    The views are scaled so all three fit side by side in the width of the notebook output.
 
     Parameters
     ----------
@@ -467,12 +530,32 @@ def viewer(vol: np.ndarray, spacing: tuple, names: tuple = ("Axial", "Coronal", 
         raise ValueError(f"Spacing must have 3 values, but got {spacing}.")
     if len(names) != 3:
         raise ValueError(f"Names must be 3 strings, but got {names}.")
+    full_shape = vol.shape                                  # Before any cropping or downsampling
 
-    # --- Downsample if the volume is too large to embed ---
+    # --- Remove empty background around the scan (only matters for large volumes) ---
+    # Background = air in CT (< -900 HU), or the lowest values in other modalities.
+    # The offset of the cut is kept, so slice numbers still refer to the full volume.
+    offset = [0, 0, 0]
+    if vol.size > max_voxels:
+        background = -900 if modality == "CT" else np.percentile(vol[::4, ::4, ::4], 5)
+        idx = np.argwhere(vol[::2, ::2, ::2] > background) * 2  # Voxels with signal (coarse search)
+        if idx.size:
+            lo_i = np.maximum(idx.min(axis=0) - 2, 0)
+            hi_i = np.minimum(idx.max(axis=0) + 3, vol.shape)
+            vol = vol[lo_i[0]:hi_i[0], lo_i[1]:hi_i[1], lo_i[2]:hi_i[2]]
+            offset = [int(i) for i in lo_i]
+
+    # --- Downsample if the volume is still too large to embed ---
+    # Each step x step x step block of voxels is averaged (smoother than keeping every n-th voxel).
     step = 1
-    while vol[::step, ::step, ::step].size > max_voxels:
-        step += 1                                           # Keep every 2nd, 3rd, ... voxel
-    v = np.asarray(vol[::step, ::step, ::step], dtype=float)
+    while np.prod([n // step for n in vol.shape]) > max_voxels:
+        step += 1
+    if step > 1:
+        Zs, Ys, Xs = [n // step for n in vol.shape]
+        blocks = np.asarray(vol[:Zs * step, :Ys * step, :Xs * step], dtype=np.float32)
+        v = blocks.reshape(Zs, step, Ys, step, Xs, step).mean(axis=(1, 3, 5))
+    else:
+        v = np.asarray(vol, dtype=np.float32)
     sp = [float(s) * step for s in spacing]                 # Larger voxels after downsampling
 
     # --- Store the volume compactly: 16-bit integers between the min and max value ---
@@ -495,8 +578,8 @@ def viewer(vol: np.ndarray, spacing: tuple, names: tuple = ("Axial", "Coronal", 
     config = {"id": uid, "data": data, "shape": list(v.shape), "spacing": sp,
               "lo": lo, "hi": hi, "windows": {k: list(map(float, w)) for k, w in windows.items()},
               "names": list(names), "title": title, "unit": unit,
-              "height_px": height_px, "step": step,
-              "orig_shape": list(vol.shape)}                 # Slice numbers are shown for the full volume
+              "height_px": height_px, "step": step, "offset": offset,
+              "orig_shape": list(full_shape)}                # Slice numbers are shown for the full volume
 
     # --- Fill in the HTML template and show it ---
     html = (_HTML_TEMPLATE.replace("__ID__", uid)
