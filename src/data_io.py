@@ -320,11 +320,13 @@ def show_metadata(ds: pydicom.dataset.Dataset, arr: np.ndarray):
     Modality: MR
     ...
     """
-    print("Array shape:", arr.shape)
+    print("="*100)
+    print(f"{"Array shape":<25} : {arr.shape}")
     for field in ["Modality", "SeriesDescription", "PixelSpacing", "SliceThickness", "SpacingBetweenSlices",
                   "PhotometricInterpretation", "RescaleSlope", "RescaleIntercept"]:
-        print(f"{field}: {getattr(ds, field, 'not provided')}")
+        print(f"{field:<25} : {getattr(ds, field, 'not provided')}")
     print("WARNING: confirm image geometry, pixel calibration, and orientation before physical measurements.")
+    print("="*100)
 
 # Notes from the toolbox:
 # PixelSpacing is (row, column) mm/pixel, NOT (x, y).
