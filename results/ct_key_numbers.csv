@@ -49,5 +49,12 @@ CNR Air bubble,141.0
 CNR Air under lid,179.1
 Edge width In-plane (x) (mm),1.26
 Edge width Along z (mm),1.46
+Coronal slice 47 - Bounding box width (px),69.0
+Coronal slice 47 - Bounding box height (px),79.0
+Coronal slice 47 - Bounding box width (mm),40.4
+Coronal slice 47 - Bounding box height (mm),49.4
+Coronal slice 47 - Tooth area (px),2311.0
+Coronal slice 47 - Tooth area (mm^2),846.3
+Coronal slice 47 - Compactness,0.424
 Noise sigma_N (HU),5.6
 Pulp air core (< LOW_HU) volume (mm^3),965.0
