@@ -1,0 +1,224 @@
+{
+  "datasets": {
+    "T1w": "../data/raw/MRI/3D_T1w",
+    "T2w": "../data/raw/MRI/3D_T2w"
+  },
+  "spacing_mm": {
+    "T1w": [
+      0.600000381400001,
+      0.2734,
+      0.2734
+    ],
+    "T2w": [
+      0.600000381400001,
+      0.5469,
+      0.5469
+    ]
+  },
+  "crop": {
+    "slices": [
+      0,
+      1
+    ],
+    "box_T1w (x, y, w, h)": [
+      275,
+      20,
+      185,
+      460
+    ],
+    "FACTOR": 2
+  },
+  "OBJECTS": {
+    "Object 1": {
+      "series": "T1w",
+      "axis": 2,
+      "slice": 101,
+      "box": [
+        40,
+        8,
+        188,
+        74
+      ],
+      "search": [
+        58,
+        136
+      ],
+      "fraction": 0.4,
+      "smooth": false,
+      "min_piece": 20
+    },
+    "Object 2": {
+      "series": "T1w",
+      "axis": 2,
+      "slice": 104,
+      "box": [
+        220,
+        23,
+        138,
+        40
+      ],
+      "search": [
+        30,
+        136
+      ],
+      "fraction": 0.45,
+      "smooth": false,
+      "min_piece": 20
+    },
+    "Object 3": {
+      "series": "T2w",
+      "axis": 2,
+      "slice": 69,
+      "box": [
+        166,
+        1,
+        50,
+        33
+      ],
+      "search": [
+        63,
+        74
+      ],
+      "fraction": 0.35,
+      "smooth": true,
+      "min_piece": 20
+    },
+    "Object 4": {
+      "series": "T2w",
+      "axis": 2,
+      "slice": 21,
+      "box": [
+        150,
+        50,
+        60,
+        45
+      ],
+      "search": [
+        14,
+        30
+      ],
+      "fraction": 0.27,
+      "smooth": true,
+      "min_piece": 30
+    },
+    "Object 5": {
+      "series": "T2w",
+      "axis": 2,
+      "slice": 70,
+      "box": [
+        12,
+        80,
+        26,
+        26
+      ],
+      "search": [
+        50,
+        81
+      ],
+      "fraction": 0.45,
+      "smooth": false,
+      "min_piece": 10
+    },
+    "Object 6": {
+      "series": "T2w",
+      "axis": 2,
+      "slice": 70,
+      "box": [
+        191,
+        80,
+        27,
+        25
+      ],
+      "search": [
+        50,
+        81
+      ],
+      "fraction": 0.45,
+      "smooth": false,
+      "min_piece": 10
+    },
+    "Object 7": {
+      "series": "T2w",
+      "axis": 2,
+      "slice": 70,
+      "box": [
+        12,
+        1,
+        27,
+        24
+      ],
+      "search": [
+        50,
+        81
+      ],
+      "fraction": 0.45,
+      "smooth": false,
+      "min_piece": 10
+    }
+  },
+  "REF_ROIS (T1w voxels)": {
+    "Filling": {
+      "center": [
+        80,
+        264,
+        94
+      ],
+      "half_size": [
+        4,
+        15,
+        15
+      ]
+    },
+    "Air": {
+      "center": [
+        80,
+        230,
+        172
+      ],
+      "half_size": [
+        4,
+        15,
+        4
+      ]
+    }
+  },
+  "UNIFORMITY_POINTS (T1w voxels)": [
+    [
+      80,
+      200,
+      120
+    ],
+    [
+      80,
+      240,
+      120
+    ],
+    [
+      80,
+      280,
+      120
+    ],
+    [
+      80,
+      320,
+      120
+    ],
+    [
+      80,
+      380,
+      120
+    ]
+  ],
+  "UNIFORMITY_HALF": [
+    3,
+    8,
+    8
+  ],
+  "EDGES": {
+    "MARGIN_MM": 5,
+    "EDGE_OBJECTS": [
+      "Object 1",
+      "Object 2"
+    ]
+  }
+}
