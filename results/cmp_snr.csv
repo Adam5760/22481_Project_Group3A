@@ -1,0 +1,6 @@
+Modality,Gel signal,Noise σ_N,SNR,Note
+CT,16.8,5.6,181.6,(HU + 1000) / σ_N
+MRI T1w,461.18,11.2,41.16,Uncalibrated signal
+MRI T2w,396.65,11.72,33.84,Uncalibrated signal
+X-ray,2552.9,109.5,23.3,"Uncalibrated, unknown zero point"
+US,,,3.084,Speckle SNR inside object 2 (gel is anechoic)

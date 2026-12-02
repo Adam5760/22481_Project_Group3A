@@ -1,0 +1,10 @@
+Modality,Direction,Measure,Edge width (mm),Voxel size (mm),Objects,Edge width / voxel
+CT,In-plane,10-90 % edge width,1.26,0.5859,1,2.1505376344086025
+CT,Across slices,10-90 % edge width,1.46,0.625,1,2.336
+MRI T1w,Across slices,10-90 % edge width,1.180382571425064,0.600000381400001,2,1.967303035159474
+MRI T1w,In-plane,10-90 % edge width,0.9833971639507172,0.2734,1,3.596917205379361
+MRI T2w,Across slices,10-90 % edge width,1.7095082780595638,0.600000381400001,2,2.849178652304705
+MRI T2w,In-plane,10-90 % edge width,1.5633558395102698,0.5469,2,2.858577143006527
+X-ray,In-plane,LSF FWHM,0.48,0.139,1,3.453237410071942
+US,Axial (depth),10-90 % edge width,0.312,0.061,1,5.114754098360656
+US,Lateral,10-90 % edge width,0.569,0.061,1,9.327868852459016

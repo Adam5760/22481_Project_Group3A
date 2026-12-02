@@ -1,0 +1,6 @@
+Object,Role,CT,MRI,US,X-ray,Size (mm)
+Object 1,Unknown 1,"Dense, core ≈ 2183 HU, air-filled pulp",Dark in T1w and T2w (0.08 / 0.07),"Strong surface echo, shadow and reverberations below","Bright, two roots and root canals visible",49 × 43 × 19
+Object 2,Unknown 2,Not analysed,"Bright in T1w and T2w (1.43 / 2.50), oval with a stalk","Oval, even internal echoes, bright edge, thin stalk",Not seen,36 × 19 × 17
+Object 4,Unknown 3,Not analysed,"T1w ≈ gel (1.21), bright in T2w (1.97)",Not seen,Not seen,32 × 25 × 9
+Object 3,Cucumber (marker),Not analysed,"T1w ≈ gel (1.02), bright in T2w (3.55)",Not seen,Not seen,24 × 17 × 6
+Objects 5–7,Hydrogel balls (n = 3),Not analysed,"T1w ≈ gel (1.04–1.15), very bright in T2w (4.09–4.39)",Not seen,Not seen,13 × 13 × 12 (mean)

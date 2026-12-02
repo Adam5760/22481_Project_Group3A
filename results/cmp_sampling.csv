@@ -1,0 +1,6 @@
+Modality,In-plane (mm),Across slices (mm)
+CT,0.59 × 0.59,0.62
+MRI T1w,0.27,0.60
+MRI T2w,0.55,0.60
+US,0.061 × 0.061,– (2D image)
+X-ray,0.139 × 0.139,– (projection)
