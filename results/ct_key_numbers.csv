@@ -10,29 +10,10 @@ Tooth - Internal cavities (mm^3),1501
 Tooth - Tooth incl. cavities (mm^3),12667
 Tooth - Cavity fraction (%),11.8
 Tooth - Closing radius (vox / mm),2 / 1.2
-Tooth incl. cavities at 200 HU (mm^3),13209
-Tooth incl. cavities at 300 HU (mm^3),12667
-Tooth incl. cavities at 400 HU (mm^3),12372
-Tooth incl. cavities at 991 HU (mm^3),11120
 Tooth Long axis at 300 HU (mm),53.9
 Tooth Middle axis at 300 HU (mm),35.0
 Tooth Short axis at 300 HU (mm),20.1
-Tooth Long axis at 991 HU (mm),52.3
-Tooth Middle axis at 991 HU (mm),35.8
-Tooth Short axis at 991 HU (mm),19.4
 Air layer under lid (mm),5.4
-"Bubble - Centre (z, y, x) mm","(67.5, 19.9, 23.4)"
-Bubble - Mean diameter (mm),2.2
-"Bubble - Volume, sphere from diameter (mm^3)",5.6
-"Bubble - Volume, air fraction (mm^3)",13.8
-Bubble - Equivalent diameter from volume (mm),3.0
-Bubble - Min HU,-958
-Bubble - HU at centre,-958
-Bubble - Distance to tooth surface (mm),4.7
-Bubble - Local filling level (HU),16.0
-Bubble diameter z (mm),2.1
-Bubble diameter y (mm),2.1
-Bubble diameter x (mm),2.4
 Whole object - median HU,1969.0
 Object core - median HU,2183.0
 Cavities - median HU,-717.0
@@ -53,8 +34,9 @@ Coronal slice 47 - Bounding box width (px),69.0
 Coronal slice 47 - Bounding box height (px),79.0
 Coronal slice 47 - Bounding box width (mm),40.4
 Coronal slice 47 - Bounding box height (mm),49.4
-Coronal slice 47 - Tooth area (px),2311.0
-Coronal slice 47 - Tooth area (mm^2),846.3
-Coronal slice 47 - Compactness,0.424
+Coronal slice 47 - Tooth area (px),2314.0
+Coronal slice 47 - Tooth area (mm^2),847.4
+Coronal slice 47 - Compactness,0.425
 Noise sigma_N (HU),5.6
+SNR filling ((HU + 1000) / sigma_N),181.6
 Pulp air core (< LOW_HU) volume (mm^3),965.0
