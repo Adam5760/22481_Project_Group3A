@@ -6,3 +6,13 @@ Bounding box height (mm),49.6
 Tooth area (px),48321.0
 Tooth area (mm^2),933.6
 Compactness,0.426
+Pixel size (mm),0.139
+ROI Tooth core - mean,3618.6
+ROI Filling (far from tooth) - mean,2552.9
+ROI Filling (near tooth) - mean,2561.5
+Noise sigma_N,109.5
+SNR filling,23.3
+CNR Tooth core,9.7
+Edge LSF FWHM median (mm),0.48
+Edge LSF FWHM min (mm),0.34
+Edge LSF FWHM max (mm),0.7

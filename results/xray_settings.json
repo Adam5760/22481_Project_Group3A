@@ -1,5 +1,5 @@
 {
-  "dataset": "..\\data\\raw\\XRay\\X-ray_3A.dcm",
+  "dataset": "../data/raw/XRay/X-ray_3A.dcm",
   "spacing_mm (dy, dx)": [
     0.139,
     0.139
@@ -14,12 +14,80 @@
     90,
     165
   ],
-  "threshold_8bit": 250,
+  "TOOTH_THRESHOLD": 3036,
   "closing_disk_radius (first)": 1,
   "closing_disk_radius (tooth mask)": 8,
   "SEED": [
     850,
     350
   ],
-  "MARGIN": 10
+  "ROI_HALF": 15,
+  "ROI_SHIFT": 5,
+  "XRAY_ROIS (row, col)": {
+    "Tooth core": [
+      826,
+      337
+    ],
+    "Filling (far from tooth)": [
+      450,
+      320
+    ],
+    "Filling (near tooth)": [
+      880,
+      200
+    ]
+  },
+  "EDGE_LINES (col, row)": {
+    "Crown, lower left 1": [
+      [
+        255,
+        888
+      ],
+      [
+        281,
+        872
+      ]
+    ],
+    "Crown, lower left 2": [
+      [
+        292,
+        930
+      ],
+      [
+        314,
+        910
+      ]
+    ],
+    "Crown, right": [
+      [
+        439,
+        843
+      ],
+      [
+        413,
+        857
+      ]
+    ],
+    "Root 1, side": [
+      [
+        295,
+        644
+      ],
+      [
+        279,
+        656
+      ]
+    ],
+    "Root 2, side": [
+      [
+        361,
+        688
+      ],
+      [
+        343,
+        712
+      ]
+    ]
+  },
+  "N_PARALLEL": 10
 }
