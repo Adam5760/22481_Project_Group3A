@@ -1,0 +1,25 @@
+{
+  "dataset": "..\\data\\raw\\XRay\\X-ray_3A.dcm",
+  "spacing_mm (dy, dx)": [
+    0.139,
+    0.139
+  ],
+  "display_window (lo, hi)": [
+    0.0,
+    3084.0
+  ],
+  "crop_mm (x, y, w, h)": [
+    140,
+    82,
+    90,
+    165
+  ],
+  "threshold_8bit": 250,
+  "closing_disk_radius (first)": 1,
+  "closing_disk_radius (tooth mask)": 8,
+  "SEED": [
+    850,
+    350
+  ],
+  "MARGIN": 10
+}
