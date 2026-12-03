@@ -6,12 +6,15 @@ dependencies:
   - python=3.12
   - ipykernel
   - ipywidgets
+  - ipympl
+  - nbconvert
   - numpy
   - scikit-learn
   - scikit-image
   - scipy
   - pydicom
   - matplotlib=3.8.*
+  - plotly
   - nibabel
   - pandas
   - jinja2
