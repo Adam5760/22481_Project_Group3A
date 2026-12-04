@@ -17,7 +17,7 @@ MRI T2w,Object 5,Object core vs local filling,121.00256107039765
 MRI T2w,Object 6,Object core vs local filling,111.32065012116244
 MRI T2w,Object 7,Object core vs local filling,133.6700833255644
 X-ray,Object 1,Tooth core,9.7
-US,none,3A_01 Ripples,0.913
+US,Object 4,3A_01 Ripples,0.913
 US,Object 2,3A_02 Edge,3.65
 US,Object 2,3A_02 Inner,3.001
 US,Object 2,3A_03 Edge,3.396
